@@ -25,7 +25,7 @@ import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import uk.gov.hmrc.http.client.{HttpClientV2, RequestBuilder}
 import uk.gov.hmrc.http.HeaderCarrier
 import org.scalatest.matchers.should.Matchers.shouldBe
-import play.api.libs.json.Json
+import play.api.libs.json.*
 
 import java.net.URL
 import uk.gov.hmrc.mobileselfassessment.MobileSelfAssessmentTestData
@@ -34,9 +34,10 @@ import uk.gov.hmrc.mobileselfassessment.model.SaUtr
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 import play.api.test.Helpers.await
 import play.api.test.Helpers.defaultAwaitTimeout
-import uk.gov.hmrc.mobileselfassessment.cesa.{CesaAccountSummary, CesaRootLinks, CesaRootLinksWrapper}
+import uk.gov.hmrc.mobileselfassessment.cesa.{CesaAccountSummary, CesaAmount, CesaLiability, CesaRootLinks, CesaRootLinksWrapper}
 import uk.gov.hmrc.mobileselfassessment.mocks.BaseMock
 
+import java.time.LocalDate
 import scala.concurrent.Future
 
 class CesaIndividualsConnectorSpec
@@ -119,6 +120,79 @@ class CesaIndividualsConnectorSpec
         val result = await(hipCesaConnector.getRootLinks(utr))
         result shouldBe cesaRootLinks
       }
+    }
+  }
+
+  "cesaModel" should {
+    "cesaRootLinks serialization" in {
+      val cesaRootLinks = CesaRootLinks(
+        accountSummary = Some("RandomString")
+      )
+
+      val json = Json.toJson(cesaRootLinks)
+      (json \ "accountSummary").as[String] shouldBe "RandomString"
+    }
+
+    "cesaRootLinks desirialization" in {
+      val json = Json.parse(
+        """
+          |{
+          |"accountSummary": "someString"
+          |}""".stripMargin
+      )
+
+      val result = json.as[CesaRootLinks]
+
+      result shouldBe CesaRootLinks(
+        accountSummary = Some("someString")
+      )
+    }
+
+    "CesaRootLinksWrapper serialization" in {
+      val cesaRootLinksWrapper = Json.obj(
+        "links" -> Json.obj(
+        "accountSummary" -> "RandomString")
+      )
+
+      val wrapper = cesaRootLinksWrapper.as[CesaRootLinksWrapper]
+      val outputJson = Json.toJson(wrapper)
+      (outputJson \ "links" \ "accountSummary").as[String] shouldBe "RandomString"
+    }
+
+    "CesaRootLinksWrapper deserialization" in {
+      val cesaRootLinksWrapper = Json.obj(
+        "links" -> Json.obj(
+          "accountSummary" -> "RandomString")
+      )
+
+      val result = cesaRootLinksWrapper.validate[CesaRootLinksWrapper]
+      result.isSuccess shouldBe true
+    }
+
+    "cesaAmount serialization" in {
+      val cesaAmount = CesaAmount(
+        amount = BigDecimal(100),
+        currency = "GBP"
+      )
+      val json = Json.toJson(cesaAmount)
+      (json \ "amount").as[BigDecimal] shouldBe BigDecimal(100)
+      (json \ "currency").as[String] shouldBe "GBP"
+    }
+
+    "cesaAmount deserialization" in {
+      val json = Json.parse(
+        """
+          |{
+          |"amount": 100,
+          |"currency": "GBP"
+          |}""".stripMargin
+      )
+
+      val result = json.as[CesaAmount]
+      result shouldBe CesaAmount(
+        amount = BigDecimal(100),
+        currency = "GBP"
+      )
     }
   }
 }
