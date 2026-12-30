@@ -49,6 +49,7 @@ class LiabilitiesControllerSpec extends BaseSpec {
     mockShutteringConnector
   )
   private val liabilitiesResponse = Json.parse(getLiabilitiesResponse).as[GetLiabilitiesResponse]
+  private val liabilitiesResponseWithNewDescpCodes = Json.parse(getLiabilitiesResponseWithNewDescCodes).as[GetLiabilitiesResponse]
 
   def mockGetHipLiabilities(f: Future[Option[GetLiabilitiesResponse]]) =
     (mockSaHipService
@@ -73,7 +74,7 @@ class LiabilitiesControllerSpec extends BaseSpec {
   "GET /liabilities" should {
     "return 200" when {
       "ITSA is enabled" when {
-        "IR-SA only enrolmemnt is present" in {
+        "IR-SA only enrolment is present" in {
           mockAuthorisationGrantAccess(authorisedSaOnlyResponse)
           shutteringDisabled()
           mockGetHipLiabilities(Future successful Some(liabilitiesResponse))
@@ -81,10 +82,18 @@ class LiabilitiesControllerSpec extends BaseSpec {
           status(result) shouldBe Status.OK
         }
 
-        "Both IR-SA MTD enrolment are present" in {
+        "Both IR-SA MTD enrolment are present with old descp codes" in {
           mockAuthorisationGrantAccess(authorisedAllResponse)
           shutteringDisabled()
           mockGetHipLiabilities(Future successful Some(liabilitiesResponse))
+          val result = createController(true).getLiabilities(SaUtr("utr"), journeyId)(fakeRequest)
+          status(result) shouldBe Status.OK
+        }
+
+        "Both IR-SA MTD enrolment are present with new descp codes" in {
+          mockAuthorisationGrantAccess(authorisedAllResponse)
+          shutteringDisabled()
+          mockGetHipLiabilities(Future successful Some(liabilitiesResponseWithNewDescpCodes))
           val result = createController(true).getLiabilities(SaUtr("utr"), journeyId)(fakeRequest)
           status(result) shouldBe Status.OK
         }

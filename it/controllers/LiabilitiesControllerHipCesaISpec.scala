@@ -20,7 +20,7 @@ class LiabilitiesControllerHipCesaISpec extends BaseHipCesaISpec {
       stubForShutteringDisabled
       stubForGetRootLinks(utr, getRootLinksResponse(utr, true), true)
       stubForGetAccountSummary(utr, accountSummaryResponse, true)
-      stubForGetFutureLiabilities(utr, futureLiabilitiesResponse, true)
+      stubForGetFutureLiabilities(utr, futureLiabilitiesResponsetest, true)
 
       val currentTaxYear =
         TaxYear.current.currentYear.toString.substring(2).concat(TaxYear.current.finishYear.toString.substring(2))
@@ -41,7 +41,7 @@ class LiabilitiesControllerHipCesaISpec extends BaseHipCesaISpec {
       parsedResponse.futureLiability.get.head.dueDate.toString                                shouldBe "2015-01-31"
       parsedResponse.futureLiability.get.head.total                                           shouldBe 2803.20
       parsedResponse.futureLiability.get.head.futureLiabilities.head.amount                   shouldBe 503.20
-      parsedResponse.futureLiability.get.head.futureLiabilities.head.descriptionCode.toString shouldBe "JEP"
+      parsedResponse.futureLiability.get.head.futureLiabilities.head.descriptionCode.toString shouldBe "ASST"
       parsedResponse.futureLiability.get.head.futureLiabilities.head.taxYear.start            shouldBe 2014
       parsedResponse.futureLiability.get.head.futureLiabilities.head.taxYear.end              shouldBe 2015
       parsedResponse.setUpPaymentPlanUrl          shouldBe "/pay-what-you-owe-in-instalments/arrangement/determine-eligibility"
