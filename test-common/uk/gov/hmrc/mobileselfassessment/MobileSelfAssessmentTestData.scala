@@ -44,6 +44,7 @@ trait MobileSelfAssessmentTestData {
       ChargeDetails("PP2", 2300.00, "2014", LocalDate.of(2016, 6, 28))
     )
   )
+  
 
   def hipResponse3(amount: BigDecimal, amountDue: BigDecimal = 0.0, amountHMRCOwe: BigDecimal = 0.0): HipResponse = HipResponse(
     balanceDetails = BalanceDetails(amountDue, amountHMRCOwe),
@@ -349,6 +350,132 @@ trait MobileSelfAssessmentTestData {
        |]
        |""".stripMargin
 
+  val futureLiabilitiesResponsetest: String =
+    s"""
+       |[
+       |    {
+       |        "taxYearEndDate": "2015-04-05",
+       |        "descriptionCode": "Revenue assessment",
+       |        "partnershipReference": 0,
+       |        "statutoryDueDate": "2015-01-31",
+       |        "relevantDueDate": "2015-01-31",
+       |        "amount": {
+       |            "amount": 503.20,
+       |            "currency": "GBP"
+       |        },
+       |        "taxYear": "1415",
+       |        "transactionId": {
+       |            "tieBreaker": 4828,
+       |            "sequenceNumber": null,
+       |            "creationDate": "2014-04-07"
+       |        },
+       |        "penaltyRegimeChangeDescriptor": null,
+       |        "links": [
+       |            {
+       |                "rel": "self",
+       |                "href": "https://digital.ws.ibt.hmrc.gov.uk/self-assessment/individual/1121766916/account/futureliabilities"
+       |            }
+       |        ]
+       |    },
+       |    {
+       |        "taxYearEndDate": "2015-04-05",
+       |        "descriptionCode": "PP2",
+       |        "partnershipReference": 1097172564,
+       |        "statutoryDueDate": "2015-01-31",
+       |        "relevantDueDate": "2015-01-31",
+       |        "amount": {
+       |            "amount": 2300.00,
+       |            "currency": "GBP"
+       |        },
+       |        "taxYear": "1415",
+       |        "transactionId": {
+       |            "tieBreaker": 4829,
+       |            "sequenceNumber": null,
+       |            "creationDate": "2014-04-07"
+       |        },
+       |        "penaltyRegimeChangeDescriptor": null,
+       |        "links": [
+       |            {
+       |                "rel": "self",
+       |                "href": "https://digital.ws.ibt.hmrc.gov.uk/self-assessment/individual/1121766916/account/futureliabilities"
+       |            }
+       |        ]
+       |    },
+       |    {
+       |        "taxYearEndDate": "2015-04-05",
+       |        "descriptionCode": "PP2",
+       |        "partnershipReference": 1097172564,
+       |        "statutoryDueDate": "2016-01-31",
+       |        "relevantDueDate": "2016-01-31",
+       |        "amount": {
+       |            "amount": 2300.00,
+       |            "currency": "GBP"
+       |        },
+       |        "taxYear": "1415",
+       |        "transactionId": {
+       |            "tieBreaker": 4829,
+       |            "sequenceNumber": null,
+       |            "creationDate": "2014-04-07"
+       |        },
+       |        "penaltyRegimeChangeDescriptor": null,
+       |        "links": [
+       |            {
+       |                "rel": "self",
+       |                "href": "https://digital.ws.ibt.hmrc.gov.uk/self-assessment/individual/1121766916/account/futureliabilities"
+       |            }
+       |        ]
+       |    },
+       |    {
+       |        "taxYearEndDate": "2015-04-05",
+       |        "descriptionCode": "PP2",
+       |        "partnershipReference": 1097172564,
+       |        "statutoryDueDate": "2016-01-31",
+       |        "relevantDueDate": "2016-01-31",
+       |        "amount": {
+       |            "amount": 2300.00,
+       |            "currency": "GBP"
+       |        },
+       |        "taxYear": "1415",
+       |        "transactionId": {
+       |            "tieBreaker": 4829,
+       |            "sequenceNumber": null,
+       |            "creationDate": "2014-04-07"
+       |        },
+       |        "penaltyRegimeChangeDescriptor": null,
+       |        "links": [
+       |            {
+       |                "rel": "self",
+       |                "href": "https://digital.ws.ibt.hmrc.gov.uk/self-assessment/individual/1121766916/account/futureliabilities"
+       |            }
+       |        ]
+       |    },
+       |    {
+       |        "taxYearEndDate": "2015-04-05",
+       |        "descriptionCode": "PP2",
+       |        "partnershipReference": 1097172564,
+       |        "statutoryDueDate": "2016-06-28",
+       |        "relevantDueDate": "2016-06-28",
+       |        "amount": {
+       |            "amount": 2300.00,
+       |            "currency": "GBP"
+       |        },
+       |        "taxYear": "1415",
+       |        "transactionId": {
+       |            "tieBreaker": 4829,
+       |            "sequenceNumber": null,
+       |            "creationDate": "2014-04-07"
+       |        },
+       |        "penaltyRegimeChangeDescriptor": null,
+       |        "links": [
+       |            {
+       |                "rel": "self",
+       |                "href": "https://digital.ws.ibt.hmrc.gov.uk/self-assessment/individual/1121766916/account/futureliabilities"
+       |            }
+       |        ]
+       |    }
+       |]
+       |""".stripMargin
+
   val hipResponseJsonMalformed =
     """
       |{
@@ -462,4 +589,58 @@ trait MobileSelfAssessmentTestData {
        |}
        |""".stripMargin
 
+  val getLiabilitiesResponseWithNewDescCodes: String =
+    s"""
+       |{
+       |  "accountSummary": {
+       |    "taxToPayStatus": "OverdueWithBill",
+       |    "totalAmountDueToHmrc": {
+       |      "amount": 12345.67,
+       |      "requiresPayment": true
+       |    },
+       |    "nextBill": {
+       |      "dueDate": "2015-01-31",
+       |      "amount": 2803.20,
+       |      "daysRemaining": -1
+       |    },
+       |    "amountHmrcOwe": 0,
+       |    "totalLiability": 2803.20
+       |  },
+       |  "futureLiability": [
+       |    {
+       |      "dueDate": "2015-01-31",
+       |      "futureLiabilities": [ {
+       |        "descriptionCode": "Balancing Payment due",
+       |        "dueDate": "2015-01-31",
+       |        "amount": 503.2,
+       |        "taxYear": {
+       |          "start": 2014,
+       |          "end": 2015
+       |        }
+       |      },
+       |      {
+       |        "descriptionCode": "1st Payment on Account due",
+       |        "partnershipReference": "1097172564",
+       |        "dueDate": "2015-01-31",
+       |        "amount": 2300,
+       |        "taxYear": {
+       |          "start": 2014,
+       |          "end": 2015
+       |        }
+       |      } ],
+       |      "total": 2803.2
+       |   }
+       |  ],
+       |  "setUpPaymentPlanUrl": "/pay-what-you-owe-in-instalments/arrangement/determine-eligibility",
+       |  "updateOrSubmitAReturnUrl": "/personal-account/self-assessment-summary",
+       |  "viewPaymentHistoryUrl":  "/self-assessment/ind/123123123/account/payments",
+       |  "viewOtherYearsUrl": "/self-assessment/ind/123123123/account/taxyear/2122",
+       |  "moreSelfAssessmentDetailsUrl":  "/self-assessment/ind/123123123/account",
+       |  "payByDebitOrCardPaymentUrl": "/personal-account/self-assessment-summary",
+       |  "claimRefundUrl": "/contact/self-assessment/ind/123123123/repayment",
+       |  "spreadCostUrl": "/personal-account/sa/spread-the-cost-of-your-self-assessment",
+       |  "selfAssessmentCessationUrl": "/cessation-mobile"
+       |  
+       |}
+       |""".stripMargin
 }
